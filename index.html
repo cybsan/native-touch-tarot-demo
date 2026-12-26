@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1024">
+  <meta name="description" content="A free browser game from Native Touch Tarot. Walk the Earth region, learn upright tarot meanings, and meet the Earth signs.">
+  <title>Native Touch Tarot: The Fool's Journey</title>
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="icon" href="assets/bridget.jpg">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <section id="screen-title" class="screen active" aria-labelledby="title-heading">
+      <div class="brand-row">
+        <span></span>
+        <button class="icon-btn" id="mute-title" type="button" aria-pressed="false" aria-label="Mute sound">♪</button>
+      </div>
+      <div class="title-hero">
+        <div class="starburst" aria-hidden="true"></div>
+        <div class="moon" aria-hidden="true"></div>
+        <div class="bird" id="title-bird"></div>
+        <h1 id="title-heading">Native Touch<br>Tarot</h1>
+        <p class="script">The Fool's Journey</p>
+        <p class="lede">A free game for learning tarot and astrology. No download and no account. Tap in and walk the Earth lands with Bridget.</p>
+        <img class="banner-strip" src="assets/banner.jpg" alt="Native Touch Tarot night-sky banner">
+        <p class="note">For entertainment and learning. Card meanings are upright only. This game is not personal advice.</p>
+      </div>
+      <div class="stack">
+        <button class="btn" id="btn-play" type="button">Begin the journey</button>
+        <button class="btn secondary" id="btn-continue" type="button" hidden>Continue</button>
+      </div>
+      <p class="footer-mini">Native Touch Tarot · hosted with care for curious beginners</p>
+    </section>
+
+    <section id="screen-creator" class="screen" aria-labelledby="creator-heading">
+      <div class="brand-row">
+        <button class="icon-btn" id="creator-back" type="button" aria-label="Back to title">←</button>
+        <button class="icon-btn" id="mute-creator" type="button" aria-label="Mute sound">♪</button>
+      </div>
+      <h2 id="creator-heading">Create your Fool</h2>
+      <p class="lede">Choose a look, then a zodiac sign. The sign gives a small bonus and never blocks the path.</p>
+      <div class="creator-layout">
+        <div class="panel preview-card">
+          <div id="creator-preview"></div>
+          <p id="creator-sign-label" class="script"></p>
+          <button class="btn" id="btn-creator-done-top" type="button">Meet Bridget</button>
+        </div>
+        <div class="panel" id="creator-controls"></div>
+      </div>
+      <div class="stack">
+        <button class="btn" id="btn-creator-done" type="button">Meet Bridget</button>
+      </div>
+    </section>
+
+    <section id="screen-intro" class="screen" aria-labelledby="intro-heading">
+      <div class="brand-row">
+        <span></span>
+        <button class="icon-btn" id="mute-intro" type="button" aria-label="Mute sound">♪</button>
+      </div>
+      <h2 id="intro-heading" class="script">The first step</h2>
+      <div class="panel">
+        <div class="guide">
+          <img src="assets/bridget.jpg" alt="Bridget, guide of Native Touch Tarot">
+          <div>
+            <p class="who" id="intro-speaker">Bridget</p>
+            <p id="intro-text"></p>
+          </div>
+        </div>
+        <div class="card-row" id="intro-card"></div>
+      </div>
+      <div class="stack">
+        <button class="btn" id="btn-intro-next" type="button">Continue</button>
+      </div>
+    </section>
+
+    <section id="screen-map" class="screen" aria-labelledby="map-heading">
+      <div class="hud">
+        <button class="icon-btn" id="btn-journal" type="button" aria-label="Open card journal">☰</button>
+        <div class="grow">
+          <div class="xpbar" aria-hidden="true"><span id="xp-fill"></span></div>
+          <div class="hud-meta" id="hud-meta">Level 1 · Wanderer · 0 XP</div>
+        </div>
+        <button class="icon-btn" id="mute-map" type="button" aria-label="Mute sound">♪</button>
+      </div>
+      <h2 id="map-heading">Earth Region</h2>
+      <p class="map-help">Tap the land to walk. Tap a glowing place to open its lessons. Taurus, Virgo, Capricorn, and the suit of Pentacles live here.</p>
+      <div id="map-wrap">
+        <canvas id="map" width="900" height="560" aria-label="Earth region map"></canvas>
+      </div>
+      <div class="stack">
+        <button class="btn secondary" id="btn-save-note" type="button">Progress saves on this device</button>
+      </div>
+    </section>
+
+    <section id="screen-mission" class="screen" aria-labelledby="mission-heading">
+      <div class="brand-row">
+        <button class="icon-btn" id="mission-back" type="button" aria-label="Back to map">←</button>
+        <button class="icon-btn" id="mute-mission" type="button" aria-label="Mute sound">♪</button>
+      </div>
+      <h2 id="mission-heading">Lesson</h2>
+      <div class="panel teach" id="mission-body"></div>
+    </section>
+
+    <section id="screen-journal" class="screen" aria-labelledby="journal-heading">
+      <div class="brand-row">
+        <button class="icon-btn" id="journal-back" type="button" aria-label="Back to map">←</button>
+        <button class="icon-btn" id="mute-journal" type="button" aria-label="Mute sound">♪</button>
+      </div>
+      <h2 id="journal-heading">Card Journal</h2>
+      <p class="lede" id="journal-count">0 of 78 cards learned</p>
+      <div class="filters" id="journal-filters"></div>
+      <div class="journal-grid" id="journal-grid"></div>
+      <div class="panel detail-card" id="journal-detail" hidden></div>
+    </section>
+
+    <section id="screen-ending" class="screen ending" aria-labelledby="ending-heading">
+      <div class="brand-row">
+        <span></span>
+        <button class="icon-btn" id="mute-end" type="button" aria-label="Mute sound">♪</button>
+      </div>
+      <div class="moon" aria-hidden="true"></div>
+      <h2 id="ending-heading">The Earth path is open</h2>
+      <div class="panel">
+        <div class="guide">
+          <img src="assets/bridget.jpg" alt="Bridget, guide of Native Touch Tarot">
+          <div>
+            <p class="who">Bridget</p>
+            <p>You walked Taurus, Virgo, and Capricorn, and you practiced a reading with care. The next land is Fire: Aries, Leo, Sagittarius, and the suit of Wands. That road is still being drawn.</p>
+          </div>
+        </div>
+      </div>
+      <p class="lede">For weekly readings and midweek check-ins, visit Native Touch Tarot on YouTube.</p>
+      <div class="stack">
+        <a class="yt" href="https://youtube.com/@nativetouchtarot" target="_blank" rel="noopener noreferrer">Watch Native Touch Tarot</a>
+        <button class="btn secondary" id="btn-end-map" type="button">Return to the Earth map</button>
+        <button class="btn secondary" id="btn-end-journal" type="button">Open the journal</button>
+      </div>
+      <p class="note">For entertainment and learning. Upright meanings only.</p>
+    </section>
+  </main>
+
+  <div class="sheet" id="zone-sheet" role="dialog" aria-modal="true" aria-labelledby="zone-title">
+    <div class="panel">
+      <h3 id="zone-title">Zone</h3>
+      <p id="zone-blurb"></p>
+      <div class="mission-list" id="zone-missions"></div>
+      <div class="stack">
+        <button class="btn secondary" id="zone-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
