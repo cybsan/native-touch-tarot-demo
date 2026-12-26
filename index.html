@@ -20,6 +20,22 @@
         <button class="icon-btn" id="mute-title" type="button" aria-pressed="false" aria-label="Mute sound">♪</button>
       </div>
       <div class="title-hero">
+        <div class="title-orbit" aria-hidden="true">
+          <svg viewBox="0 0 300 300">
+            <g class="spin-a" fill="none" stroke="#f0d78c" stroke-opacity="0.35">
+              <circle cx="150" cy="150" r="140"/>
+              <circle cx="150" cy="150" r="128" stroke-dasharray="2 9"/>
+              <polygon points="150,18 264,216 36,216" stroke="#e7a3b4" stroke-opacity="0.4"/>
+              <polygon points="150,282 36,84 264,84" stroke="#e7a3b4" stroke-opacity="0.4"/>
+            </g>
+            <g class="spin-b" fill="none" stroke="#e7a3b4" stroke-opacity="0.28">
+              <circle cx="150" cy="92" r="58"/><circle cx="150" cy="208" r="58"/>
+              <circle cx="100" cy="121" r="58"/><circle cx="200" cy="121" r="58"/>
+              <circle cx="100" cy="179" r="58"/><circle cx="200" cy="179" r="58"/>
+              <circle cx="150" cy="150" r="58"/>
+            </g>
+          </svg>
+        </div>
         <div class="starburst" aria-hidden="true"></div>
         <div class="moon" aria-hidden="true"></div>
         <div class="bird" id="title-bird"></div>
@@ -158,6 +174,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/art.js"></script>
+  <script src="js/fx.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/save.js"></script>
   <script src="js/map.js"></script>
