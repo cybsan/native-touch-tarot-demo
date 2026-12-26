@@ -66,7 +66,8 @@
     AudioFX.setMuted(muted);
     document.querySelectorAll("[id^='mute-']").forEach((btn) => {
       btn.setAttribute("aria-pressed", muted ? "true" : "false");
-      btn.textContent = muted ? "🔇" : "♪";
+      btn.textContent = muted ? "Off" : "♪";
+      btn.classList.toggle("is-muted", muted);
       btn.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
     });
     if (state.hasSave) persist();
@@ -126,7 +127,7 @@
   function renderCreator() {
     const level = levelInfo(state.xp).cur.level;
     const look = state.look;
-    $("creator-preview").innerHTML = A.characterSVG(look, { size: 210, label: "Your Fool" });
+    $("creator-preview").innerHTML = '<div class="preview-stage"><div class="mandala" aria-hidden="true"></div>' + A.characterSVG(look, { size: 230, label: "Your Fool" }) + '</div>';
     const sign = signById(look.sign);
     $("creator-sign-label").textContent = sign.glyph + " " + sign.name;
 
@@ -145,8 +146,12 @@
       group("Skin tone", swatches("skin", A.OPTIONS.skin)) +
       group("Hair", chips("hair", A.OPTIONS.hair)) +
       group("Hair color", swatches("hairColor", A.OPTIONS.hairColor)) +
+      group("Eye color", swatches("eyes", A.OPTIONS.eyes)) +
       group("Outfit", chips("outfit", A.OPTIONS.outfit)) +
       group("Accessory", chips("accessory", A.OPTIONS.accessory)) +
+      group("Aura", `<div class="chips">${A.OPTIONS.aura.map((item) =>
+        `<button type="button" class="chip aura-chip ${look.aura === item.id ? "on" : ""}" data-key="aura" data-val="${item.id}"><span class="aura-dot" style="background:${item.hex};color:${item.hex}"></span>${item.label}</button>`
+      ).join("")}</div>`) +
       group("Zodiac sign", `<div class="sign-grid">${D.SIGNS.map((s) =>
         `<button type="button" class="sign-btn ${look.sign === s.id ? "on" : ""}" data-key="sign" data-val="${s.id}"><span class="g">${s.glyph}</span><span>${s.name}</span></button>`
       ).join("")}</div><p class="bonus-line">${D.BONUS_TEXT[sign.bonus]}</p>`);
@@ -379,6 +384,32 @@
     detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  /* ---------- calm motion ---------- */
+  function syncCalmButtons() {
+    document.querySelectorAll(".calm-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", state.calm ? "true" : "false");
+      btn.textContent = state.calm ? "Calm motion: on" : "Calm motion: off";
+    });
+  }
+
+  function addCalmButtons() {
+    document.querySelectorAll(".brand-row, .hud").forEach((row) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "calm-btn";
+      btn.title = "Turn background motion down";
+      btn.addEventListener("click", () => {
+        AudioFX.click();
+        state.calm = !state.calm;
+        if (window.NTT.fx) window.NTT.fx.setCalm(state.calm);
+        syncCalmButtons();
+        if (state.hasSave) persist();
+      });
+      const mute = row.querySelector("[id^='mute-']");
+      if (mute) row.insertBefore(btn, mute); else row.appendChild(btn);
+    });
+  }
+
   /* ---------- boot ---------- */
   function bindMute(id) {
     $(id).addEventListener("click", () => {
@@ -388,6 +419,7 @@
   }
 
   function boot() {
+    addCalmButtons();
     $("title-bird").innerHTML = A.birdSVG();
     paintStars();
     window.addEventListener("resize", () => {
@@ -397,6 +429,8 @@
 
     AudioFX.setMuted(state.muted);
     setMuted(state.muted);
+    if (window.NTT.fx) window.NTT.fx.setCalm(!!state.calm);
+    syncCalmButtons();
 
     $("btn-continue").hidden = !state.hasSave;
     $("btn-play").textContent = state.hasSave ? "Begin again" : "Begin the journey";

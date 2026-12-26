@@ -4,18 +4,18 @@
  */
 (function (global) {
   const SIGNS = [
-    { id: "aries", name: "Aries", glyph: "♈", element: "Fire", modality: "Cardinal", dates: "about March 21 to April 19", ruler: "Mars", rulerNote: "Mars, traditional and modern", bonus: "fire" },
-    { id: "taurus", name: "Taurus", glyph: "♉", element: "Earth", modality: "Fixed", dates: "about April 20 to May 20", ruler: "Venus", rulerNote: "Venus, traditional and modern", bonus: "earth" },
-    { id: "gemini", name: "Gemini", glyph: "♊", element: "Air", modality: "Mutable", dates: "about May 21 to June 20", ruler: "Mercury", rulerNote: "Mercury, traditional and modern", bonus: "air" },
-    { id: "cancer", name: "Cancer", glyph: "♋", element: "Water", modality: "Cardinal", dates: "about June 21 to July 22", ruler: "Moon", rulerNote: "the Moon, traditional and modern", bonus: "water" },
-    { id: "leo", name: "Leo", glyph: "♌", element: "Fire", modality: "Fixed", dates: "about July 23 to August 22", ruler: "Sun", rulerNote: "the Sun, traditional and modern", bonus: "fire" },
-    { id: "virgo", name: "Virgo", glyph: "♍", element: "Earth", modality: "Mutable", dates: "about August 23 to September 22", ruler: "Mercury", rulerNote: "Mercury, traditional and modern", bonus: "earth" },
-    { id: "libra", name: "Libra", glyph: "♎", element: "Air", modality: "Cardinal", dates: "about September 23 to October 22", ruler: "Venus", rulerNote: "Venus, traditional and modern", bonus: "air" },
-    { id: "scorpio", name: "Scorpio", glyph: "♏", element: "Water", modality: "Fixed", dates: "about October 23 to November 21", ruler: "Mars", rulerNote: "Mars traditional, Pluto modern", bonus: "water" },
-    { id: "sagittarius", name: "Sagittarius", glyph: "♐", element: "Fire", modality: "Mutable", dates: "about November 22 to December 21", ruler: "Jupiter", rulerNote: "Jupiter, traditional and modern", bonus: "fire" },
-    { id: "capricorn", name: "Capricorn", glyph: "♑", element: "Earth", modality: "Cardinal", dates: "about December 22 to January 19", ruler: "Saturn", rulerNote: "Saturn, traditional and modern", bonus: "earth" },
-    { id: "aquarius", name: "Aquarius", glyph: "♒", element: "Air", modality: "Fixed", dates: "about January 20 to February 18", ruler: "Saturn", rulerNote: "Saturn traditional, Uranus modern", bonus: "air" },
-    { id: "pisces", name: "Pisces", glyph: "♓", element: "Water", modality: "Mutable", dates: "about February 19 to March 20", ruler: "Jupiter", rulerNote: "Jupiter traditional, Neptune modern", bonus: "water" }
+    { id: "aries", name: "Aries", glyph: "♈︎", element: "Fire", modality: "Cardinal", dates: "about March 21 to April 19", ruler: "Mars", rulerNote: "Mars, traditional and modern", bonus: "fire" },
+    { id: "taurus", name: "Taurus", glyph: "♉︎", element: "Earth", modality: "Fixed", dates: "about April 20 to May 20", ruler: "Venus", rulerNote: "Venus, traditional and modern", bonus: "earth" },
+    { id: "gemini", name: "Gemini", glyph: "♊︎", element: "Air", modality: "Mutable", dates: "about May 21 to June 20", ruler: "Mercury", rulerNote: "Mercury, traditional and modern", bonus: "air" },
+    { id: "cancer", name: "Cancer", glyph: "♋︎", element: "Water", modality: "Cardinal", dates: "about June 21 to July 22", ruler: "Moon", rulerNote: "the Moon, traditional and modern", bonus: "water" },
+    { id: "leo", name: "Leo", glyph: "♌︎", element: "Fire", modality: "Fixed", dates: "about July 23 to August 22", ruler: "Sun", rulerNote: "the Sun, traditional and modern", bonus: "fire" },
+    { id: "virgo", name: "Virgo", glyph: "♍︎", element: "Earth", modality: "Mutable", dates: "about August 23 to September 22", ruler: "Mercury", rulerNote: "Mercury, traditional and modern", bonus: "earth" },
+    { id: "libra", name: "Libra", glyph: "♎︎", element: "Air", modality: "Cardinal", dates: "about September 23 to October 22", ruler: "Venus", rulerNote: "Venus, traditional and modern", bonus: "air" },
+    { id: "scorpio", name: "Scorpio", glyph: "♏︎", element: "Water", modality: "Fixed", dates: "about October 23 to November 21", ruler: "Mars", rulerNote: "Mars traditional, Pluto modern", bonus: "water" },
+    { id: "sagittarius", name: "Sagittarius", glyph: "♐︎", element: "Fire", modality: "Mutable", dates: "about November 22 to December 21", ruler: "Jupiter", rulerNote: "Jupiter, traditional and modern", bonus: "fire" },
+    { id: "capricorn", name: "Capricorn", glyph: "♑︎", element: "Earth", modality: "Cardinal", dates: "about December 22 to January 19", ruler: "Saturn", rulerNote: "Saturn, traditional and modern", bonus: "earth" },
+    { id: "aquarius", name: "Aquarius", glyph: "♒︎", element: "Air", modality: "Fixed", dates: "about January 20 to February 18", ruler: "Saturn", rulerNote: "Saturn traditional, Uranus modern", bonus: "air" },
+    { id: "pisces", name: "Pisces", glyph: "♓︎", element: "Water", modality: "Mutable", dates: "about February 19 to March 20", ruler: "Jupiter", rulerNote: "Jupiter traditional, Neptune modern", bonus: "water" }
   ];
 
   const BONUS_TEXT = {

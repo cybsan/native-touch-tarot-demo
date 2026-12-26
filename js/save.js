@@ -9,6 +9,8 @@
       hairColor: "1",
       outfit: "cloak",
       accessory: "scarf",
+      eyes: "0",
+      aura: "pink",
       sign: "taurus"
     };
   }
@@ -24,6 +26,7 @@
       firstTry: {},
       journal: [],
       muted: false,
+      calm: false,
       earthDone: false
     };
   }
